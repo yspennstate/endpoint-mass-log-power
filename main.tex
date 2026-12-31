@@ -1,0 +1,451 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,lmodern,array,booktabs,longtable,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Endpoint mass of equilibrium measures for a logarithmic plus a power interaction},pdfauthor={Yitzchak Shmalo}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\emergencystretch=3em
+
+\title[Logarithmic plus power interaction]{Endpoint mass of equilibrium measures\\ for a logarithmic plus a power interaction}
+
+\author{Yitzchak Shmalo}
+\thanks{Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}. Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\subjclass[2020]{Primary 31A15; Secondary 31B15, 45B05, 74G40}
+\keywords{Equilibrium measure, logarithmic energy, Riesz energy, endpoint estimates, completely monotone kernel}
+
+\begin{document}
+
+\begin{abstract}
+Let $\mu_\tau$ be the probability measure on $[0,1]$ which minimizes the energy of the interaction
+$\log(1/r)+\tau r^{-s}$, where $0<s<1$ and $0\le\tau\le1$. We prove that the mass of an interval of length
+$h$ at either end of $[0,1]$ is comparable to $\sqrt{h/(1+\tau h^{-s})}$, with constants that depend only on $s$.
+The density of $\mu_\tau$ is symmetric about $1/2$, its power series about $1/2$ has only even powers with
+nonnegative coefficients, and near the endpoints it is comparable to $(h+\tau h^{1-s})^{-1/2}$. The estimates
+therefore follow the passage from the exponent $-1/2$ of the arcsine law to the exponent $-(1-s)/2$ of the
+power interaction, which takes place at distance $\tau^{1/s}$ from the endpoint.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Fix $s\in(0,1)$. For $\tau\in[0,1]$ and $r>0$ put
+\[
+ K_\tau(r)=\log\frac1r+\tau r^{-s},\qquad K_\tau(0)=+\infty,
+\]
+and for a Borel probability measure $\lambda$ on $[0,1]$ let
+\begin{equation}\label{eq:energy}
+ J_\tau(\lambda)=\iint K_\tau(|x-y|)\,d\lambda(x)\,d\lambda(y).
+\end{equation}
+We study the minimizer of this energy near the ends of the interval. Energies with a repulsive
+singular kernel on an interval describe pile-ups of dislocations, for
+which Kimura and van Meurs studied the regularity of the minimizer~\cite{KM}. For convex decreasing kernels the
+minimizer is also the optimal strategy for liquidating a position when price impact decays in time like the
+kernel, a problem treated by Gatheral, Schied and Slynko~\cite{GSS} and by Schied and Strehle~\cite{SS}.
+
+The two terms of $K_\tau$ behave differently at the ends of the interval. When $\tau=0$ the minimizer is the
+arcsine measure $dx/(\pi\sqrt{x(1-x)})$, the equilibrium measure of the segment~\cite{ST}, and its mass within
+distance $h$ of an endpoint is of order $h^{1/2}$. For the kernel $r^{-s}$ alone the minimizer has density
+proportional to $(x(1-x))^{-(1-s)/2}$, a formula going back to P\'olya and Szeg\H o~\cite{PS}, see
+also~\cite{GSS}, and the corresponding mass is of order $h^{(1+s)/2}$. For $\tau>0$ the power term dominates at
+short distances. We determine how the endpoint mass passes from one behaviour to the other as $\tau\to0$.
+
+\begin{theorem}\label{thm:main}
+Let $0<s<1$ and, for $0\le\tau\le1$ and $0<h\le1$, put
+\begin{equation}\label{eq:scale}
+ D_\tau(h)=\sqrt{\frac{h}{1+\tau h^{-s}}}.
+\end{equation}
+The energy \eqref{eq:energy} has a unique minimizer $\mu_\tau$ among probability measures on $[0,1]$, and there
+are constants $0<c\le C$ and $h_0\in(0,1/2)$, depending only on $s$, with the following properties.
+\begin{enumerate}
+\item Every interval $I\subset\mathbb R$ of length $h\in(0,1]$ has $\mu_\tau(I)\le C D_\tau(h)$.
+\item For $0<h\le1$,
+\begin{equation}\label{eq:mass}
+ cD_\tau(h)\le\mu_\tau([0,h])=\mu_\tau([1-h,1])\le CD_\tau(h).
+\end{equation}
+\item The measure $\mu_\tau$ has a density $p_\tau$ with
+\begin{equation}\label{eq:stm}
+ p_\tau(x)=\sum_{n\ge0}a_n\Big(x-\frac12\Big)^{2n},\qquad 0<x<1,\quad a_n=a_n(\tau)\ge0 .
+\end{equation}
+In particular $p_\tau$ is analytic and convex on $(0,1)$ and nonincreasing on $(0,1/2]$.
+\item For $0<h\le h_0$,
+\begin{equation}\label{eq:density}
+ c\,\frac{D_\tau(h)}h\le p_\tau(h)\le C\,\frac{D_\tau(h)}h .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Since $D_\tau(h)/h=(h+\tau h^{1-s})^{-1/2}$, the density is of order $h^{-1/2}$ for $h\ge\tau^{1/s}$ and of
+order $\tau^{-1/2}h^{-(1-s)/2}$ for $h\le\tau^{1/s}$. A kernel $\alpha\log(1/r)+\beta r^{-s}+\gamma$ with
+$\alpha>0$ and $0\le\beta\le\alpha$ has the same minimizer as $K_{\beta/\alpha}$, and the proof below applies to
+$0\le\tau\le\tau_0$ for any fixed $\tau_0$, with constants depending also on $\tau_0$.
+The restriction $s<1$ is needed: for $s\ge1$ and $\tau>0$ every probability measure on $[0,1]$ has
+infinite energy. Indeed the pairs with $|x-y|\le2^{-k}$ have product measure at least
+$\sum_j\lambda(I_j)^2\ge2^{-k}$, where the $I_j$ are the $2^k$ dyadic intervals of length $2^{-k}$, and
+$|x-y|^{-1}\ge\frac12\sum2^k$, the sum over the $k\ge0$ with $2^{-k}\ge|x-y|$.
+
+\subsection*{Relation to earlier results}
+For a kernel equal to $r^{-a}$, $0<a<1$, plus a regular part $V_{\rm reg}$, Kimura and van Meurs prove that the
+density of the minimizer is $C_1t^{-(1-a)/2}$ plus a more regular remainder near the endpoint $t=0$
+\cite[Theorem~1.4]{KM}. Their hypothesis asks that $V_{\rm reg}$ belong to the Sobolev space $W^{2,1}(-1,1)$ at
+least, see \cite[condition~(5a)]{KM}. In \eqref{eq:energy} with $\tau>0$ one has $a=s$ and
+$V_{\rm reg}(r)=\tau^{-1}\log(1/|r|)$ after division by $\tau$, whose derivative is not integrable at zero. Their
+theorem does not cover this kernel, and it is a statement about one kernel, without uniformity as the leading
+singularity is switched off.
+
+Schied and Strehle prove that for a nonconstant completely monotone kernel on $(0,\infty)$ which is integrable
+at zero, the minimizer on an interval has a density with a power series of the form~\eqref{eq:stm}
+\cite[Theorem~4(b)]{SS}. The logarithm is negative at large distances, so $K_\tau$ is not completely monotone on
+$(0,\infty)$. We approximate it by sums of two powers, to which their theorem applies, and pass to the limit in
+the coefficients. This gives \eqref{eq:stm}, but no information on the size of $p_\tau$ that is uniform in
+$\tau$.
+
+For Fourier energies $\int|\widehat\mu(\xi)|^q|\xi|^{\alpha}\,d\xi$ with $\alpha\ge0$, in a range of $(q,\alpha)$, Vergara~\cite{V}
+obtains two-sided bounds of order $h^{(2+\alpha)/q}$ for the endpoint mass of the minimizer, also by variations
+which preserve positivity and mass. The weight there is a single power; the logarithmic and Riesz energies
+correspond to $q=2$ with negative powers.
+
+\subsection*{The proof}
+The upper bound comes from comparing $\mu_\tau$ with the average of itself and a translate, compressed back into
+$[0,1]$. This costs $O(t)$ for a translation by $t$ and controls the Fourier transform of $\mu_\tau$ on dyadic
+blocks. For the lower bound, let $a=\mu_\tau([0,h])$. We remove the mass of $[0,h]$, spread it uniformly on
+$[h,2h]$, and stretch $[h,1]$ back to $[0,1]$. The potential of $\mu_\tau$ is constant and the total mass is
+unchanged, so only the energy of the signed change remains. The upper bound shows that it is at most
+$Cah/D_\tau(h)$, while the stretching gains at least $h$. Minimality gives $a\ge D_\tau(h)/C$.
+
+\section{Energy identities}\label{sec:energy}
+
+For a finite signed measure $\xi$ of bounded support let $\widehat\xi(u)=\int e^{iux}\,d\xi(x)$, and let
+$|\xi|$ be its total variation. Write
+\[
+ g(\xi)=\iint\log\frac1{|x-y|}\,d\xi(x)\,d\xi(y),\qquad f(\xi)=\iint|x-y|^{-s}\,d\xi(x)\,d\xi(y),
+\]
+so that $J_\tau=g+\tau f$ for $\tau>0$ and $J_0=g$.
+
+\begin{lemma}\label{lem:identity}
+If $\xi(\mathbb R)=0$ and $\log(1/|x-y|)$ is integrable with respect to $|\xi|\times|\xi|$, then
+\begin{equation}\label{eq:logfourier}
+ g(\xi)=\int_0^\infty|\widehat\xi(u)|^2\,\frac{du}u .
+\end{equation}
+If $f(|\xi|)<\infty$, then
+\begin{equation}\label{eq:powerfourier}
+ f(\xi)=A\int_0^\infty|\widehat\xi(u)|^2u^{s-1}\,du,\qquad A=\frac1{\Gamma(s)\cos(\pi s/2)} .
+\end{equation}
+Both forms vanish only for $\xi=0$. Two positive measures of bounded support with finite $f$ have finite mutual
+energy.
+\end{lemma}
+
+\begin{proof}
+For $\delta>0$ one has
+\[
+ \int_0^\infty e^{-\delta u}\,\frac{\cos(ur)-1}u\,du=-\frac12\log\Big(1+\frac{r^2}{\delta^2}\Big).
+\]
+Integrating against $d\xi(x)\,d\xi(y)$ with $r=|x-y|$ and using $\xi(\mathbb R)=0$ gives
+\[
+ \int_0^\infty e^{-\delta u}|\widehat\xi(u)|^2\,\frac{du}u
+ =-\frac12\iint\log(\delta^2+|x-y|^2)\,d\xi(x)\,d\xi(y).
+\]
+For $\delta\le1$ the logarithm is bounded by a constant plus $2|\log|x-y||$. Let $\delta\to0$, using dominated
+convergence on the right and monotone convergence on the left. This is \eqref{eq:logfourier}. Next,
+\[
+ \int_0^\infty e^{-\delta u}\cos(ur)\,u^{s-1}\,du=\Gamma(s)\,\mathrm{Re}\,(\delta-ir)^{-s},
+\]
+with the principal branch. The right side is nonnegative, at most $\Gamma(s)r^{-s}$, and tends to
+$\Gamma(s)\cos(\pi s/2)r^{-s}$ for $r>0$. The same two convergence theorems give \eqref{eq:powerfourier}. For
+positive measures of finite $f$, the Cauchy--Schwarz inequality with the weight $e^{-\delta u}u^{s-1}$ bounds
+the damped mutual integral uniformly in $\delta$, and Fatou's lemma gives finiteness of the mutual energy.
+Finally, if either integral vanishes then $\widehat\xi=0$ on $(0,\infty)$, hence everywhere by continuity and
+conjugate symmetry, so $\xi=0$.
+\end{proof}
+
+Let $q$ be the arcsine measure $dx/(\pi\sqrt{x(1-x)})$ on $(0,1)$. Its logarithmic potential is equal to
+$\log4$ at every point of $[0,1]$~\cite{ST}, and $f(q)<\infty$ since $s<1$. If $\lambda$ is a probability
+measure on $[0,1]$ with $g(\lambda)<\infty$, expanding $g(\lambda-q)$ gives
+\begin{equation}\label{eq:gq}
+ g(\lambda)=g(\lambda-q)+\log4\ge\log4,
+\end{equation}
+with equality only for $\lambda=q$.
+
+\begin{proposition}\label{prop:min}
+The minimizer $\mu_\tau$ exists, is unique, has no atoms and is invariant under $x\mapsto1-x$. Moreover
+$\mu_0=q$ and $f(\mu_\tau)\le f(q)$ for all $\tau\in[0,1]$.
+\end{proposition}
+
+\begin{proof}
+The kernel is lower semicontinuous and bounded below on distances at most one, which gives existence by weak
+compactness. A measure with an atom has infinite energy, and $J_\tau(q)<\infty$. At $\tau=0$ the assertions
+follow from \eqref{eq:gq}. Let $\tau>0$. Two probability measures of finite energy have finite $g$ and $f$, and
+the energy of their average is the average of their energies minus a quarter of the energy of their difference,
+which is positive by Lemma~\ref{lem:identity}. This gives uniqueness, and reflection invariance follows.
+Finally $g(\mu_\tau)+\tau f(\mu_\tau)\le J_\tau(q)=\log4+\tau f(q)$, and $g(\mu_\tau)\ge\log4$.
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+
+In this section and the next $C$ and $c$ denote positive constants depending only on $s$, which may change from
+line to line, and $\mu=\mu_\tau$. Let $T_t\mu$ be the image of $\mu$ under $x\mapsto x+t$.
+
+\begin{lemma}\label{lem:translation}
+For $0<t\le1$ one has $J_\tau(\mu-T_t\mu)\le Ct$. Consequently, for every $R\ge1$,
+\begin{equation}\label{eq:shell}
+ \int_{R\le|u|\le2R}|\widehat\mu(u)|^2\,du\le\frac{C}{1+\tau R^s}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $\nu=(\mu+T_t\mu)/2$. Translation invariance gives
+$J_\tau(\nu)=J_\tau(\mu)-\frac14J_\tau(\mu-T_t\mu)$, and the same identity for $f$ with
+Lemma~\ref{lem:identity} gives $f(\nu)\le f(\mu)$. The image of $\nu$ under $x\mapsto x/(1+t)$ is a probability
+measure on $[0,1]$, and its energy is
+\[
+ J_\tau(\nu)+\log(1+t)+\tau\big((1+t)^s-1\big)f(\nu)\le J_\tau(\nu)+\big(1+sf(q)\big)t .
+\]
+Since it is at least $J_\tau(\mu)$, we obtain the first claim. For the second take $t=1/R$. The transform of
+$\mu-T_t\mu$ is $(1-e^{iut})\widehat\mu(u)$, and on $[R,2R]$ we have $|1-e^{iut}|\ge2\sin(1/2)$. There
+$u^{-1}+\tau Au^{s-1}\ge cR^{-1}(1+\tau R^s)$. Now use \eqref{eq:logfourier} and \eqref{eq:powerfourier}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(1)]
+Let $\mathbf 1_I$ be the indicator of an interval of length $h\le1$, so that
+$|\widehat{\mathbf 1_I}(u)|\le\min(h,2/|u|)$. Convolving $\mathbf 1_I$ with a smooth probability density of
+small support, applying Fourier inversion and then letting the support shrink, we get
+\[
+ \mu(I)\le\frac1{2\pi}\int_{\mathbb R}|\widehat{\mathbf 1_I}(u)|\,|\widehat\mu(u)|\,du;
+\]
+the limit is justified because $\mu$ has no atoms. The frequencies $|u|\le1$ contribute at most $Ch$. By the
+Cauchy--Schwarz inequality and \eqref{eq:shell}, those with $R\le|u|\le2R$ contribute at most $CB(R)$, where
+\[
+ B(R)=\min(h,R^{-1})\sqrt{\frac R{1+\tau R^s}} .
+\]
+For $2R\le h^{-1}$,
+\[
+ \frac{B(2R)}{B(R)}=\sqrt{\frac{2(1+\tau R^s)}{1+2^s\tau R^s}}\ge 2^{(1-s)/2},
+\]
+and for $R\ge h^{-1}$ the ratio is at most $2^{-1/2}$. Hence the sum of $B(R)$ over $R=1,2,4,\dots$ is at most
+a constant times $B(h^{-1})=D_\tau(h)$. Finally $h/D_\tau(h)=\sqrt{h+\tau h^{1-s}}\le\sqrt2$.
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+
+Let $U(x)=\int K_\tau(|x-y|)\,d\mu(y)$.
+
+\begin{lemma}\label{lem:potential}
+The potential $U$ is constant on $[0,1]$, equal to $J_\tau(\mu)$.
+\end{lemma}
+
+\begin{proof}
+For $\tau=0$ this is the property of $q$ recalled above. Let $\tau>0$. Part~(1) of the theorem gives
+$\mu([x-t,x+t])\le C\tau^{-1/2}t^{(1+s)/2}$ for $0<t\le1/2$. Splitting into the annuli
+$2^{-j-1}t<|x-y|\le2^{-j}t$ we obtain
+\[
+ \int_{|x-y|\le t}|x-y|^{-s}\,d\mu(y)\le C\tau^{-1/2}t^{(1-s)/2}
+\]
+uniformly in $x$. The logarithmic singularity is weaker, so $U$ is a uniform limit of potentials of truncated
+kernels and is continuous. Put $M=J_\tau(\mu)$. If $\lambda$ is normalized Lebesgue measure on a subinterval of
+$[0,1]$, the derivative of $J_\tau((1-\varepsilon)\mu+\varepsilon\lambda)$ at $\varepsilon=0+$ is nonnegative,
+that is, $\int U\,d\lambda\ge M$. Hence $U\ge M$ on $[0,1]$, and $\int U\,d\mu=M$ forces $U=M$ on the support
+of $\mu$. The kernel is strictly decreasing and strictly convex on $(0,1]$. If the left end of the support were
+a point $b>0$, then $U(0)<U(b)=M$; the right end is treated in the same way. If $(b,b')$ were a gap between two
+points of the support, $U$ would be strictly convex there and equal to $M$ at both ends, so smaller than $M$
+inside. Therefore the support is $[0,1]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2)]
+The upper bound is part~(1), and the equality of the two masses is the symmetry of $\mu$. Let first $h<1/4$, let
+$\sigma$ be the restriction of $\mu$ to $[0,h]$, of mass $a=\mu([0,h])$, let $\rho$ have constant density $a/h$
+on $[h,2h]$, and put $\eta=\sigma+\rho$ and $\delta=\rho-\sigma$. For $t\le h$ every interval of length $t$ has
+$\sigma$-mass at most $CD_\tau(t)$ by part~(1). The same holds for $\rho$, because $a\le CD_\tau(h)$ and
+$D_\tau(t)/t=(t+\tau t^{1-s})^{-1/2}$ decreases in $t$. We claim that uniformly in $x$
+\begin{equation}\label{eq:local}
+ \int_{|x-y|\le2h}\Big(\log\frac{2h}{|x-y|}+\tau|x-y|^{-s}\Big)\,d\eta(y)\le C\,\frac h{D_\tau(h)} .
+\end{equation}
+Put $t_k=2^{-k}h$. On $t_{k+1}<|x-y|\le t_k$ the set has $\eta$-mass at most $CD_\tau(t_k)$, so the two terms
+contribute at most $C(k+2)D_\tau(t_k)$ and $C\tau t_k^{-s}D_\tau(t_k)$. By \eqref{eq:scale},
+\[
+ D_\tau(t_k)\le 2^{-k/2}D_\tau(h),\qquad \tau t_k^{-s}D_\tau(t_k)\le\sqrt\tau\,t_k^{(1-s)/2},
+\]
+and both series converge. On $h<|x-y|\le2h$ use $\eta(\mathbb R)=2a\le CD_\tau(h)$. Altogether the integral is
+at most $C\big(D_\tau(h)+\sqrt\tau\,h^{(1-s)/2}\big)\le C\sqrt{h+\tau h^{1-s}}=Ch/D_\tau(h)$, which is
+\eqref{eq:local}.
+
+The measure $\mu+\delta$ is a probability measure on $[h,1]$ of finite energy. Since $U$ is constant and
+$\delta(\mathbb R)=0$,
+\[
+ J_\tau(\mu+\delta)=J_\tau(\mu)+2\int U\,d\delta+J_\tau(\delta)=J_\tau(\mu)+J_\tau(\delta).
+\]
+In $J_\tau(\delta)$ one may replace $\log(1/r)$ by $\log(2h/r)$, again because $\delta(\mathbb R)=0$. All
+distances within the support of $\delta$ are at most $2h$, so the new integrand is nonnegative there, and
+$|\delta|\le\eta$. Hence \eqref{eq:local} gives $J_\tau(\delta)\le Cah/D_\tau(h)$. Now map $[h,1]$ onto $[0,1]$
+by $x\mapsto(x-h)/(1-h)$. The power term of the energy of $\mu+\delta$ does not increase and the logarithmic term
+decreases by $\log(1/(1-h))\ge h$. By minimality,
+\[
+ J_\tau(\mu)\le J_\tau(\mu)+C\,\frac{ah}{D_\tau(h)}-h,
+\]
+so $a\ge D_\tau(h)/C$. For $h\ge1/4$ we have $\mu([0,h])\ge\mu([0,1/8])\ge cD_\tau(1/8)$, while $D_\tau(1/8)$ is
+bounded below and $D_\tau(h)\le1$.
+\end{proof}
+
+\section{The density}\label{sec:density}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(3)]
+For $\tau=0$ the density is $(2/\pi)(1-4(x-\frac12)^2)^{-1/2}$, which has the form \eqref{eq:stm}. Let
+$\tau>0$. For $0<\varepsilon\le s/2$ put $G_\varepsilon(r)=\tau r^{-s}+r^{-\varepsilon}/\varepsilon$. This
+kernel is nonnegative, completely monotone, nonconstant and integrable at zero. Schied and Strehle minimize over
+signed measures of total mass one; for convex kernels the minimizer is a probability
+measure~\cite{GSS,SS}, so it is the minimizer $\mu_\varepsilon$ among probability measures. By
+\cite[Theorem~4(b)]{SS} it has on $(0,1)$ a density
+$\varphi_\varepsilon(x)=\sum_na_n(\varepsilon)(x-\frac12)^{2n}$ with $a_n(\varepsilon)\ge0$.
+
+We first show that $\mu_\varepsilon\to\mu$ weakly. Let $\widetilde J_\varepsilon$ be the energy with kernel
+$G_\varepsilon-1/\varepsilon$, which has the same minimizer. For $0<r\le1$,
+\[
+ \log\frac1r\le\frac{r^{-\varepsilon}-1}\varepsilon\le\frac2s\big(r^{-s/2}-1\big),
+\]
+since the middle term is a difference quotient of the convex function $v\mapsto r^{-v}$. Dominated convergence
+gives $\widetilde J_\varepsilon(\mu)\to J_\tau(\mu)$, and
+\[
+ J_\tau(\mu)\le J_\tau(\mu_\varepsilon)\le\widetilde J_\varepsilon(\mu_\varepsilon)
+ \le\widetilde J_\varepsilon(\mu).
+\]
+By lower semicontinuity and uniqueness every weak limit of $\mu_\varepsilon$ is $\mu$.
+
+Each $\varphi_\varepsilon$ is symmetric and nonincreasing on $(0,1/2]$, so for $0<b<1/2$ we have
+$b\,\varphi_\varepsilon(b)\le\mu_\varepsilon([0,b])\le1/2$. Hence
+$a_n(\varepsilon)\le(2b)^{-1}(\frac12-b)^{-2n}$. Choose a sequence $\varepsilon\to0$ along which every
+$a_n(\varepsilon)$ converges to a limit $a_n$. The bounds show that $\varphi_\varepsilon$ converges to
+$p(x)=\sum_na_n(x-\frac12)^{2n}$ uniformly on compact subsets of $(0,1)$. Therefore $\mu$ has density $p$ on
+$(0,1)$, and it has no atoms at the endpoints.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(4)]
+Since $p_\tau$ is nonincreasing on $(0,1/2]$, part~(2) gives $hp_\tau(h)\le\mu_\tau([0,h])\le CD_\tau(h)$ for
+$h<1/2$. Let $c_1,C_1$ be the constants in \eqref{eq:mass} and choose $K>1$ with $c_1\sqrt K\ge2C_1$. From
+\eqref{eq:scale} we get $D_\tau(Kh)\ge\sqrt K\,D_\tau(h)$. Hence for $Kh\le1/2$
+\[
+ (K-1)h\,p_\tau(h)\ge\mu_\tau([0,Kh])-\mu_\tau([0,h])\ge(c_1\sqrt K-C_1)D_\tau(h)\ge C_1D_\tau(h).
+\]
+This gives \eqref{eq:density} with $h_0=1/(2K)$.
+\end{proof}
+
+\section{A numerical illustration}\label{sec:numerics}
+
+Figure~\ref{fig:mass} shows a Galerkin approximation of $\mu_\tau$ for $s=2/3$. The densities are constant on
+$1200$ intervals graded towards the two endpoints, and the discrete energy is minimized under the constraint of
+total mass one. At $\tau=0$ the computed mass of $[0,h]$ differs from that of the arcsine law by at most
+$1.3\cdot10^{-5}$. For $s\in\{0.3,\,2/3,\,0.9\}$ and the five values of $\tau$ in the figure, the ratio of the
+computed mass of $[0,h]$ to $D_\tau(h)$ stays between $0.24$ and $1.42$ for the mesh points
+$h\ge 10^{-5}$, and the computed density decreases on the left half. These computations play no part in the
+proofs.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{code/figure.pdf}
+\caption{The case $s=2/3$. Left: the mass of $[0,h]$. Right: its ratio to $D_\tau(h)$. The data are computed by
+the program \texttt{code/endpoint\_mass.py}.}\label{fig:mass}
+\end{figure}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item Let $h,\tau\to0$ with $h/\tau^{1/s}\to\lambda\in(0,\infty)$. Does $p_\tau(h)\sqrt{h+\tau h^{1-s}}$
+converge, and what is the limit as a function of $\lambda$? The energy comparisons of
+Sections~\ref{sec:upper} and~\ref{sec:lower} give bounds from both sides and no asymptotic constant; one expects
+an equilibrium problem on a half line.
+\item Is the same estimate, with $D_\tau(h)=\sqrt{h/(1+\tau V(h))}$, true for $\log(1/r)+\tau V(r)$ with a general
+completely monotone $V$ which is integrable at zero? The sum over dyadic frequencies uses that $V(r)=r^{-s}$ with $s<1$.
+\item Are there uniform bounds of this kind in an external field, when the support of the minimizer need not be
+the whole interval? Lemma~\ref{lem:potential} uses that there is no field.
+\item What is the analogue on a ball in higher dimensions? The translation argument still controls Fourier
+transforms, but the monotonicity used for \eqref{eq:density} comes from a theorem on the interval.
+\end{enumerate}
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European
+Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by
+Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG
+Research Partnership. Computational resources were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Code availability}
+The program which computes Figure~\ref{fig:mass} and the numbers of Section~\ref{sec:numerics}, and its output,
+are in the folder \texttt{code} which accompanies this paper. No computer calculation is used in the proofs.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex agents produced the argument of Sections~\ref{sec:energy}--\ref{sec:density} for the exponent
+$s=2/3$ and a first text of it. Claude Sonnet 5.6 (Anthropic) extended the statements to all $s\in(0,1)$, added
+the power series~\eqref{eq:stm}, wrote the program of Section~\ref{sec:numerics}, and wrote the present text. The density argument rests on the theorem of Schied
+and Strehle~\cite{SS}, and the probability property of the approximating minimizers is due to Gatheral, Schied
+and Slynko~\cite{GSS}. The author directed the work and is responsible for the content of the paper and for
+decisions concerning its dissemination.
+
+\begin{thebibliography}{9}
+\bibitem{GSS}
+J.~Gatheral, A.~Schied and A.~Slynko,
+\emph{Transient linear price impact and Fredholm integral equations},
+Math. Finance \textbf{22} (2012), no.~3, 445--474,
+\href{https://doi.org/10.1111/j.1467-9965.2011.00478.x}{doi:10.1111/j.1467-9965.2011.00478.x}.
+
+\bibitem{KM}
+M.~Kimura and P.~van Meurs,
+\emph{Regularity of the minimiser of one-dimensional interaction energies},
+ESAIM Control Optim. Calc. Var. \textbf{26} (2020), article~27,
+\href{https://doi.org/10.1051/cocv/2019043}{doi:10.1051/cocv/2019043}.
+Numbering as in \href{https://arxiv.org/abs/1710.00282v2}{arXiv:1710.00282v2}.
+
+\bibitem{PS}
+G.~P\'olya and G.~Szeg\H o,
+\emph{\"Uber den transfiniten Durchmesser (Kapazit\"atskonstante) von ebenen und r\"aumlichen Punktmengen},
+J. Reine Angew. Math. \textbf{165} (1931), 4--49,
+\href{https://doi.org/10.1515/crll.1931.165.4}{doi:10.1515/crll.1931.165.4}.
+
+\bibitem{ST}
+E.~B.~Saff and V.~Totik,
+\emph{Logarithmic potentials with external fields},
+Springer, Berlin, 1997,
+\href{https://doi.org/10.1007/978-3-662-03329-6}{doi:10.1007/978-3-662-03329-6}.
+
+\bibitem{SS}
+A.~Schied and E.~Strehle,
+\emph{On the minimizers of energy forms with completely monotone kernel},
+Appl. Math. Optim. \textbf{83} (2021), no.~1, 177--205,
+\href{https://doi.org/10.1007/s00245-018-9516-7}{doi:10.1007/s00245-018-9516-7}.
+Numbering as in \href{https://arxiv.org/abs/1706.04844v6}{arXiv:1706.04844v6}.
+
+\bibitem{V}
+V.~Vergara,
+\emph{Regularity and spectral structure of equilibrium measures for Fourier energies},
+\href{https://arxiv.org/abs/2612.09897}{arXiv:2612.09897} (2026).
+\end{thebibliography}
+
+\appendix
+\section{Notation}
+\begin{longtable}{@{}lp{0.66\textwidth}l@{}}
+\toprule
+Symbol & Meaning & First use\\
+\midrule
+\endhead
+$s$, $\tau$ & exponent in $(0,1)$ and coupling in $[0,1]$ & \S\ref{sec:intro}\\
+$K_\tau$, $J_\tau$ & interaction kernel and energy & \S\ref{sec:intro}\\
+$D_\tau(h)$ & the scale \eqref{eq:scale} & \S\ref{sec:intro}\\
+$\mu_\tau$, $p_\tau$ & minimizer and its density & \S\ref{sec:intro}\\
+$g$, $f$ & logarithmic energy and Riesz energy of order $s$ & \S\ref{sec:energy}\\
+$\widehat\xi$, $|\xi|$ & Fourier transform and total variation & \S\ref{sec:energy}\\
+$q$ & arcsine measure on $(0,1)$ & \S\ref{sec:energy}\\
+$T_t$ & translation by $t$ & \S\ref{sec:upper}\\
+$U$ & potential of $\mu_\tau$ & \S\ref{sec:lower}\\
+$\sigma$, $\rho$, $\eta$, $\delta$ & measures used to move the endpoint mass & \S\ref{sec:lower}\\
+$G_\varepsilon$, $\mu_\varepsilon$ & approximating kernel and its minimizer & \S\ref{sec:density}\\
+$C$, $c$ & positive constants depending only on $s$ & \S\ref{sec:intro}\\
+\bottomrule
+\end{longtable}
+
+\end{document}

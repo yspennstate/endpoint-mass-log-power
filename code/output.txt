@@ -1,0 +1,15 @@
+s=0.300 tau=0: mass/D in [0.637, 1.000], smallest cell mass 1.6e-04, largest relative increase of the density on the left half -1.7e-05, largest error against the arcsine law 1.3e-05
+s=0.300 tau=0.001: mass/D in [0.638, 1.000], smallest cell mass 1.6e-04, largest relative increase of the density on the left half -1.7e-05
+s=0.300 tau=0.01: mass/D in [0.646, 1.005], smallest cell mass 1.3e-04, largest relative increase of the density on the left half -1.7e-05
+s=0.300 tau=0.1: mass/D in [0.699, 1.049], smallest cell mass 6.3e-05, largest relative increase of the density on the left half -1.7e-05
+s=0.300 tau=1: mass/D in [1.018, 1.414], smallest cell mass 2.5e-05, largest relative increase of the density on the left half -1.6e-05
+s=0.667 tau=0: mass/D in [0.637, 1.000], smallest cell mass 1.6e-04, largest relative increase of the density on the left half -1.7e-05, largest error against the arcsine law 1.3e-05
+s=0.667 tau=0.001: mass/D in [0.513, 1.000], smallest cell mass 1.4e-05, largest relative increase of the density on the left half -1.7e-05
+s=0.667 tau=0.01: mass/D in [0.503, 1.005], smallest cell mass 4.7e-06, largest relative increase of the density on the left half -1.7e-05
+s=0.667 tau=0.1: mass/D in [0.565, 1.049], smallest cell mass 1.7e-06, largest relative increase of the density on the left half -1.7e-05
+s=0.667 tau=1: mass/D in [0.984, 1.414], smallest cell mass 9.1e-07, largest relative increase of the density on the left half -9.2e-06
+s=0.900 tau=0: mass/D in [0.637, 1.000], smallest cell mass 1.6e-04, largest relative increase of the density on the left half -1.7e-05, largest error against the arcsine law 1.3e-05
+s=0.900 tau=0.001: mass/D in [0.240, 1.000], smallest cell mass 9.8e-07, largest relative increase of the density on the left half -1.8e-05
+s=0.900 tau=0.01: mass/D in [0.256, 1.005], smallest cell mass 3.3e-07, largest relative increase of the density on the left half -1.8e-05
+s=0.900 tau=0.1: mass/D in [0.383, 1.049], smallest cell mass 1.6e-07, largest relative increase of the density on the left half -8.9e-06
+s=0.900 tau=1: mass/D in [0.980, 1.414], smallest cell mass 1.3e-07, largest relative increase of the density on the left half -2.7e-06
